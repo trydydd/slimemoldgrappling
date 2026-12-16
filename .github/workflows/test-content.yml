@@ -1,8 +1,6 @@
 name: Content Tests
 
-on:
-  pull_request:
-    branches: [main]
+on: pull_request
 
 jobs:
   test:
@@ -42,5 +40,7 @@ jobs:
         run: |
           pip install pyyaml
       
+      - run: python scripts/test_game_format.py
+
       - name: Validate game content
         run: python scripts/validate_games.py

@@ -2,6 +2,7 @@ baseURL = 'https://slimemoldgrappling.com/'
 languageCode = 'en-us'
 theme = 'hugo-theme-relearn'
 
+# Game embeds emit the role block HTML inside Markdown lesson and training pages.
 [markup.goldmark.renderer]
 unsafe = true
 

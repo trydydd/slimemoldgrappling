@@ -5,14 +5,12 @@ tags:
 - scramble
 - constraints-led
 weight: 3
-top_player:
-  label: Top Player
+player_a:
   position: Any creative start (e.g., belly down, inverted, seated, ankle lock-style)
   objective: Control opponent’s knee/ankle and come up to top
   constraints: No submissions, no disengaging, must maintain contact
   win_condition: Come up with opponent’s ankle/knee off mat and maintain control for 2 seconds
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same—any orientation, but physically connected
   objective: Win scramble by coming to top with ankle/knee control
   constraints: Must start connected and remain so until the scramble resolves

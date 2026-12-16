@@ -6,15 +6,13 @@ tags:
 - movement
 - stance switching
 weight: 3
-top_player:
-  label: Top Player
+player_a:
   position: Dynamic stance; players may start in same stance but can switch
   objective: Touch belly with foot or forehead with lead hand (arm mostly straight)
   constraints: Avoid partner’s intercepting limbs; continuous movement; stance switching allowed
   win_condition: Successful touch while managing spacing and stance changes
-bottom_player:
-  label: Bottom Player
-  position: Same as top player
+player_b:
+  position: Same as Player A
   objective: Avoid touches; intercept with limbs as needed
   constraints: Can switch stance; must maintain spacing and balance
   win_condition: Consistent evasion and control of distance

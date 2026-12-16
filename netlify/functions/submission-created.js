@@ -109,7 +109,7 @@ function slugify(title) {
     .slice(0, 60);
 }
 
-// Field text is dropped into markdown bullet lines: collapse newlines and
+// Normalize submitted text and
 // cap length so a submission cannot break the page structure.
 function clean(text, max = 2000) {
   return (text || "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -118,26 +118,21 @@ function clean(text, max = 2000) {
 function buildMarkdown(d) {
   const lines = [
     "---",
-    `title: ${JSON.stringify(clean(d.title, 120))}`,
     'archetype: "game"',
+    `title: ${JSON.stringify(clean(d.title, 120))}`,
     "tags:",
     "- untested",
     "- community submission",
-    "---",
-    "",
-    "**Top Player**:",
-    `  * **Position**: ${clean(d.top_position)}`,
-    `  * **Objective**: ${clean(d.top_objective)}`,
-    `  * **Constraints**: ${clean(d.top_constraints)}`,
-    `  * **Win Condition**: ${clean(d.top_win)}`,
-    "",
-    "**Bottom Player**:",
-    `  * **Position**: ${clean(d.bottom_position)}`,
-    `  * **Objective**: ${clean(d.bottom_objective)}`,
-    `  * **Constraints**: ${clean(d.bottom_constraints)}`,
-    `  * **Win Condition**: ${clean(d.bottom_win)}`,
   ];
-  if (clean(d.notes)) lines.push("", `**Notes**: ${clean(d.notes)}`);
+  for (const [key, prefix] of [["player_a", "top"], ["player_b", "bottom"]]) {
+    lines.push(`${key}:`);
+    for (const field of ["position", "objective", "constraints", "win_condition"]) {
+      const suffix = field === "win_condition" ? "win" : field;
+      lines.push(`  ${field}: ${JSON.stringify(clean(d[`${prefix}_${suffix}`]) || "None")}`);
+    }
+  }
+  if (clean(d.notes)) lines.push(`notes: ${JSON.stringify(clean(d.notes))}`);
+  lines.push("---");
   if (clean(d.video_url, 300)) lines.push("", `**Video**: <${clean(d.video_url, 300)}>`);
   if (clean(d.submitter, 120)) lines.push("", `**Attribution**: submitted by ${clean(d.submitter, 120)}`);
   return lines.join("\n") + "\n";

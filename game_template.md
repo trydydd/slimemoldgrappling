@@ -1,18 +1,16 @@
 ---
-archetype: "game"
+archetype: game
 title: ""
 tags:
 - untested
+player_a:
+  position: ""
+  objective: ""
+  constraints: ""
+  win_condition: ""
+player_b:
+  position: ""
+  objective: ""
+  constraints: ""
+  win_condition: ""
 ---
-
-**Top Player**:
-  * **Position**:
-  * **Objective**: 
-  * **Constraints**:
-  * **Win Condition**:
-
-**Bottom Player**:
-  * **Position**:
-  * **Objective**: 
-  * **Constraints**:
-  * **Win Condition**:

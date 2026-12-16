@@ -6,19 +6,17 @@ tags:
 - straight ankle lock
 weight: 1
 draft: false
-top_player:
-  label: Attacking Player
+player_a:
   position: Seated with your partner in ashi garami with an overhook/wrap on your opponent's captured leg.
   objective: Slowly apply the finishing mechanics of the straight ankle lock.
   constraints: Move as slowly as possible while applying pressure to the ankle.
   win_condition: Your partner taps.
-bottom_player:
-  label: Defending Player
+player_b:
   position: Inside your partner's ashi garami with an overhook/wrap on your captured leg.
   objective: Tap early as your partner slowly applies finishing mechanics for the straight ankle lock.
   constraints: None
   win_condition: None
-notes: Reset when attacking player wins.
+notes: Reset when Player A wins.
 ---
 
 ![Two grapplers sitting in front of one another with their legs entangled and one players foot trapped in the other player's armpit.](/images/ashi_garami.webp?lightbox=True)

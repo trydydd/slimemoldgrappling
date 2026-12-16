@@ -6,14 +6,12 @@ tags:
 - evasion
 - targeting
 weight: 2
-top_player:
-  label: Top Player
+player_a:
   position: Both players in same stance
   objective: Touch opponent’s belly with lead foot **or** touch forehead with lead hand (ideally with straight arm)
   constraints: Light contact only—modify to shoulder touch if needed
   win_condition: Successful touch to either target area
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same stance
   objective: Avoid being touched on belly or forehead
   constraints: Use arms/legs to intercept; maintain movement

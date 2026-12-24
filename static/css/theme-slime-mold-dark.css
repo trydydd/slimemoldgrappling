@@ -1,0 +1,35 @@
+@import url("theme-slime-mold.css");
+
+:root {
+    --MAIN-BG-color: #151b17;
+    --MAIN-TEXT-color: #e5ede5;
+    --PRIMARY-color: #a8d59a;
+    --SECONDARY-color: #c3e8b6;
+    --ACCENT-color: #e9ba54;
+    --MAIN-TITLES-TEXT-color: var(--PRIMARY-color);
+    --MAIN-LINK-HOVER-color: var(--SECONDARY-color);
+
+    --CODE-theme: relearn-dark;
+    --CODE-BLOCK-BG-color: #242d26;
+    --CODE-BLOCK-color: var(--MAIN-TEXT-color);
+    --CODE-BLOCK-BORDER-color: #536457;
+    --CODE-INLINE-color: #b6c7b8;
+    --CODE-INLINE-BG-color: var(--CODE-BLOCK-BG-color);
+    --CODE-INLINE-BORDER-color: var(--CODE-BLOCK-BORDER-color);
+
+    --BROWSER-theme: dark;
+    --MERMAID-theme: dark;
+    --OPENAPI-theme: dark;
+    --OPENAPI-CODE-theme: obsidian;
+
+    --MENU-HOME-LINK-color: #213524;
+    --MENU-HOME-LINK-HOVER-color: #111c13;
+    --MENU-SECTIONS-BG-color: #202e23;
+    --MENU-SECTIONS-ACTIVE-BG-color: #324735;
+    --MENU-SECTION-SEPARATOR-color: #536457;
+    --MENU-SECTION-ACTIVE-CATEGORY-color: var(--SECONDARY-color);
+    --MENU-SEARCH-BG-color: var(--MAIN-BG-color);
+
+    --BOX-BG-color: var(--CODE-BLOCK-BG-color);
+    --BOX-TEXT-color: var(--MAIN-TEXT-color);
+}

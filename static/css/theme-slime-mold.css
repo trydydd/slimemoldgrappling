@@ -1,6 +1,11 @@
 :root {
     /* Slime Mold Grappling Club — "The Slime Mold Method" (see DESIGN.md) */
 
+    /* Keep the neon fills paired with dark ink in both color schemes. */
+    --slime-green: #7dc903;
+    --tangerine: #ff9845;
+    --badge-ink: #192414;
+    --MENU-HEADER-BG-color: var(--slime-green);
     --PRIMARY-color: oklch( 0.42 0.10 140 ); /* Plasmodium Ink — brand primary, deep moss/earth green */
     --SECONDARY-color: oklch( 0.34 0.09 140 ); /* Plasmodium Ink Deep — hover/active ink */
     --ACCENT-color: oklch( 0.55 0.16 78 ); /* Physarum Gold Deep — search highlights only, rare by design */
@@ -28,7 +33,7 @@
     --OPENAPI-theme: light;
     --OPENAPI-CODE-theme: idea;
 
-    --MENU-HOME-LINK-color: oklch( 0.46 0.03 140 ); /* Muted Note */
+    --MENU-HOME-LINK-color: var(--badge-ink);
     --MENU-HOME-LINK-HOVER-color: oklch( 0.16 0.02 140 ); /* Field Ink */
 
     --MENU-SEARCH-color: oklch( 0.96 0.008 140 );
@@ -66,11 +71,16 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: var(--PRIMARY-color); /* Plasmodium Ink */
-    border: 1px solid oklch( 0.72 0.15 82 ); /* Physarum Gold */
+    color: var(--badge-ink);
+    background-color: var(--slime-green);
+    border: 1px solid currentColor;
     border-radius: 0;
     padding: 0.125rem 0.5rem;
     margin: 0 0 0.5rem;
+}
+
+.game-role-block:nth-of-type(2) .game-role-name {
+    background-color: var(--tangerine);
 }
 
 .game-role-fields {
@@ -150,6 +160,6 @@
 }
 
 .newsletter-form button:focus-visible {
-    outline: 2px solid oklch( 0.72 0.15 82 ); /* Physarum Gold */
+    outline: 2px solid var(--MAIN-TEXT-color);
     outline-offset: 2px;
 }

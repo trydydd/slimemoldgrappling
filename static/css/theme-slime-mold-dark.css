@@ -3,8 +3,8 @@
 :root {
     --MAIN-BG-color: #151b17;
     --MAIN-TEXT-color: #e5ede5;
-    --PRIMARY-color: #a8d59a;
-    --SECONDARY-color: #c3e8b6;
+    --PRIMARY-color: #b3ea55;
+    --SECONDARY-color: #c7f589;
     --ACCENT-color: #e9ba54;
     --MAIN-TITLES-TEXT-color: var(--PRIMARY-color);
     --MAIN-LINK-HOVER-color: var(--SECONDARY-color);
@@ -22,7 +22,6 @@
     --OPENAPI-theme: dark;
     --OPENAPI-CODE-theme: obsidian;
 
-    --MENU-HOME-LINK-color: #213524;
     --MENU-HOME-LINK-HOVER-color: #111c13;
     --MENU-SECTIONS-BG-color: #202e23;
     --MENU-SECTIONS-ACTIVE-BG-color: #324735;

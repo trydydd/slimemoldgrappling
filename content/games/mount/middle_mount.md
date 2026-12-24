@@ -1,24 +1,21 @@
 ---
 archetype: game
+title: Middle Mount
 tags:
 - pinning
 - slime mold original
 - untested
-title: Middle Mount
-draft: false
 weight: 4
+draft: false
+player_a:
+  position: Sitting on top of your partner straddling their torso with your hips connected to their belly button.
+  objective: Clear hands, get under or behind your partner's elbows, and initiate chest to chest or chest to back contact.
+  constraints: None
+  win_condition: Establish chest to chest or chest to back contact and lock your hands.
+player_b:
+  position: Hands on Player A
+  objective: Focus on creating space between your body and your partner, and then occupying that space before they do.
+  constraints: None
+  win_condition: Get your legs back in front of your partner and return to the seated or standing position.
+notes: Reset if either player wins.
 ---
-
-**Top Player**:
-  * **Position**: Sitting on top of your partner straddling their torso with your hips connected to their belly button.
-  * **Objective**: Clear hands, get under or behind your partner's elbows, and initiate chest to chest or chest to back contact.
-  * **Constraints**: None
-  * **Win Condition**: Establish chest to chest or chest to back contact and lock your hands.
-
-**Bottom Player**:
-  * **Position**: Hands on top player
-  * **Objective**: Focus on creating space between your body and your partner, and then occupying that space before they do.
-  * **Constraints**: None
-  * **Win Condition**: Get your legs back in front of your partner and return to the seated or standing position.
-
-Reset if either player wins.

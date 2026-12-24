@@ -1,0 +1,25 @@
+{{- $page := . }}
+{{- if and $page.Params.player_a $page.Params.player_b }}
+<div class="game-role-block-group">
+  {{- range slice "player_a" "player_b" }}
+  <section class="game-role-block">
+    <h3 class="game-role-name">{{ replace . "_" " " | title }}</h3>
+    {{- with index $page.Params . }}
+    <dl class="game-role-fields">
+      <dt>Position</dt>
+      <dd>{{ $page.RenderString .position }}</dd>
+      <dt>Objective</dt>
+      <dd>{{ $page.RenderString .objective }}</dd>
+      <dt>Constraints</dt>
+      <dd>{{ $page.RenderString .constraints }}</dd>
+      <dt>Win Condition</dt>
+      <dd>{{ $page.RenderString .win_condition }}</dd>
+    </dl>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+{{- with $page.Params.notes }}
+<p class="game-notes">{{ $page.RenderString . }}</p>
+{{- end }}
+{{- end }}

@@ -1,23 +1,19 @@
 ---
-archetype: "game"
-title: "Covering the Shoulders"
-tags: 
+archetype: game
+title: Covering the Shoulders
+tags:
 - slime mold original
 - turtle
 weight: 4
+player_a:
+  position: In front of your partner with your chest connected to their shoulder blades.
+  objective: Focus on keeping your partner's head and shoulders covered for as long as possible.
+  constraints: None
+  win_condition: None
+player_b:
+  position: Underneath your partner with your hands (or elbows) and knees on the ground.
+  objective: Focus on breaking your partner's chest to back connection by connecting to their legs and using that connection to improve your position.
+  constraints: None
+  win_condition: Exit your position into an entanglement where you are connected to one or both of your partner's legs.
+notes: Reset if Player B wins.
 ---
-
-**Top Player**:
-  * **Position**: In front of your partner with your chest connected to their shoulder blades.
-  * **Objective**: Focus on keeping your partner's head and shoulders covered for as long as possible.
-  * **Constraints**: None
-  * **Win Condition**: None
-
-**Bottom Player**:
-  * **Position**: Underneath your partner with your hands (or elbows) and knees on the ground.
-  * **Objective**: Focus on breaking your partner's chest to back connection by connecting to their legs and using that connection to improve your position.
-  * **Constraints**: None
-  * **Win Condition**: Exit your position into an entanglement where you are connected to one or both of your partner's legs.
-
-Reset if bottom player wins.
-

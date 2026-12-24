@@ -6,14 +6,12 @@ tags:
 - evasion
 - targeting
 weight: 4
-top_player:
-  label: Top Player
+player_a:
   position: Both players in same stance
   objective: Touch partner’s belly with lead foot **or** touch back of their lead leg with laces/shin
   constraints: Shin contact is okay; must manage distance and intercepts
   win_condition: Successful belly or back-leg touch
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same stance
   objective: Prevent both belly and back-leg touches
   constraints: Use legs/arms to bat away attacks; keep shin blade pointed at incoming attack

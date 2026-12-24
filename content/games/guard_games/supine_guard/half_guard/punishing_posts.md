@@ -1,19 +1,17 @@
 ---
 archetype: game
+title: Punishing Posts
 tags:
 - half guard
 - knee shield
 - untested
-title: Punishing Posts
 weight: 4
-top_player:
-  label: Top Player
+player_a:
   position: On your knees with your partner's bottom leg between yours and your chest pressing against the knee of their top leg. Their hands should be connected to your body in any configuration they want.
   objective: Remove the knee shield.
   constraints: You can alleviate pressure to manipulate the frame, but cannot flee the engagement.
   win_condition: The knee shield is no longer between you and your partner.
-bottom_player:
-  label: Bottom Player
+player_b:
   position: On one side with your bottom leg inside your partner's knees, your top knee should be touching their upperbody, and your hands/arms should be touching their body in any configuration you'd like.
   objective: Force your partner's hands to touch the mat, and then punish the post by connecting your hips to their shoulderline or establishing a two-on-one grip.
   constraints: None

@@ -5,14 +5,12 @@ tags:
 - scramble
 - spin entry
 weight: 2
-top_player:
-  label: Top Player
+player_a:
   position: Start seated, back-to-back with opponent
   objective: Control opponent’s knee or ankle and come up into top position
   constraints: Must maintain contact and only come up if opponent's ankle or knee is off mat
   win_condition: Come up into top position with control of at least one ankle/knee for 2 seconds
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same start, seated back-to-back
   objective: Same—scramble to top with ankle/knee control
   constraints: Must maintain contact until transition

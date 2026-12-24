@@ -41,13 +41,19 @@ Because the canonical domain is served by GitHub Pages (which can't accept POSTs
 4. Send a test submission from both `slimemoldgrappling.com/contribute/` and the netlify.app mirror and confirm a PR appears.
 5. Free-tier Netlify Forms allows ~100 submissions/month. If the function ever errors, the submission is still in the Forms dashboard — nothing is lost.
 
-## Manually create a new game:
-* copy the file `game_template.md` into the directory for the category of game that you would like to create in `content/games/`. 
-* Rename the file to accurately describe your game. Use underscores '_' instead of spaces in the filename.
-* Update the fields in the file:
-  * title
-  * tags (keep `untested` until the game has been tried in class; look at the other games in your category for an idea of what other tags to use)
-  * the fields for describing the game
+## Manually create a new game
+
+Copy [the game template](game_template.md) into its category under `content/games/`. Give the file a descriptive name with underscores between words.
+
+Fill in the title and both players in the YAML front matter. For each player, enter `position`, `objective`, `constraints`, and `win_condition` in that order. Use `None` when a game explicitly has no constraint or win condition. Refer to the participants as **Player A** and **Player B** throughout the round, including in reset instructions. The site generates those headings from `player_a` and `player_b`.
+
+Keep front matter keys in the following order, omitting optional fields when unused.
+
+`archetype`, `title`, `tags`, `weight`, `draft`, `hidden`, `aliases`, `player_a`, `player_b`, `notes`
+
+Place optional coaching or reset instructions in `notes`. Put credits, images, video links, and introductory text in the Markdown body below the closing `---`. Keep the `untested` tag until the game has been tried in class.
+
+Run `python3 scripts/validate_games.py` from the repository root to check game files and lesson references. The script uses PyYAML.
 
 Games are listed **alphabetically by title** within their category (every `content/games/**/_index.md` sets `ordersectionsby: title`), so you do not need to set a `weight` on games.
 

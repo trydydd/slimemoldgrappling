@@ -6,14 +6,12 @@ tags:
 - tagging
 - control
 weight: 5
-top_player:
-  label: Top Player
+player_a:
   position: Both players in same stance
   objective: Tag belly with foot, forehead with straight lead hand, or back of lead leg with laces/shin
   constraints: Use clean, light touches; avoid sloppy contact
   win_condition: Successful tag to any of the three targets
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same stance
   objective: Defend against touches to all three targets
   constraints: Use arms/legs to intercept, shin orientation to protect leg

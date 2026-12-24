@@ -6,14 +6,12 @@ tags:
 - evasion
 - tag game
 weight: 1
-top_player:
-  label: Top Player
+player_a:
   position: Both players in same stance (orthodox or southpaw)
   objective: Touch the bottom of your lead foot (the pad) to your partner’s belly button
   constraints: Must avoid your partner’s arms and legs; continuous movement encouraged
   win_condition: Successful belly touch with lead foot
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Same stance, same role
   objective: Avoid belly contact from your partner’s foot
   constraints: Can use hands/legs to intercept attempts; must stay in stance

@@ -1,160 +1,137 @@
 #!/usr/bin/env python3
-"""
-Migrate game files from the markdown-body Top/Bottom-Player convention to
-structured frontmatter (top_player/bottom_player objects), so a render-game
-partial can produce DESIGN.md's Game Role Block.
+"""Convert older YAML or Markdown game roles to player_a and player_b."""
 
-Usage:
-    python3 scripts/migrate_games.py --dry-run   # preview changes, write nothing
-    python3 scripts/migrate_games.py             # write migrated files
-    python3 scripts/migrate_games.py --dry-run path/to/one_game.md  # single file
-"""
-import sys
+import argparse
 import re
 from pathlib import Path
 
 import yaml
 
-ROLE_HEADER_RE = re.compile(
-    r'^\*\*(Top Player|Bottom Player|Attacking Player|Defending Player|Offensive Player|Defensive Player)\*\*:\s*$'
-)
-FIELD_RE = re.compile(
-    r'^\s*\*\s+\*\*(Position|Objective|Constraints|Win Condition)\*\*:\s?(.*)$'
-)
-FIELD_KEYS = {
-    'Position': 'position',
-    'Objective': 'objective',
-    'Constraints': 'constraints',
-    'Win Condition': 'win_condition',
-}
+from game_format import (KEY_ORDER, LEGACY_HEADER, LEGACY_KEYS, PLAYER_KEYS, ROLE_FIELDS,
+                         game_errors, split_frontmatter)
 
 
-class MigrationError(Exception):
-    pass
+FIELD = re.compile(r'\s*\*\s+\*\*(Position|Objective|Constraints|Win Condition)\*\*:\s*(.*)')
 
 
-def split_frontmatter(text):
-    if not text.startswith('---'):
-        raise MigrationError("missing frontmatter")
-    parts = text.split('---', 2)
-    if len(parts) < 3:
-        raise MigrationError("malformed frontmatter")
-    frontmatter = yaml.safe_load(parts[1]) or {}
-    body = parts[2]
-    # body starts right after the closing '---'; drop a single leading newline
-    if body.startswith('\n'):
-        body = body[1:]
-    return frontmatter, body
+def markdown_roles(body):
+    """Remove the two legacy role blocks, retaining surrounding Markdown and notes."""
+    lines = body.splitlines(keepends=True)
+    headers = [i for i, line in enumerate(lines) if LEGACY_HEADER.fullmatch(line.rstrip())]
+    if len(headers) != 2:
+        raise ValueError(f'expected two legacy role blocks, found {len(headers)}')
 
-
-def parse_role_block(lines, start_idx):
-    """Parse one role block starting at the header line. Returns (role_dict, next_idx)."""
-    header_match = ROLE_HEADER_RE.match(lines[start_idx].strip())
-    label = header_match.group(1)
-    role = {'label': label}
-    i = start_idx + 1
-    fields_found = 0
-    while i < len(lines):
-        line = lines[i]
-        if not line.strip():
-            i += 1
-            if fields_found >= 4:
+    roles = []
+    remaining = []
+    end = 0
+    for start in headers:
+        remaining.extend(lines[end:start])
+        role = {'label': LEGACY_HEADER.fullmatch(lines[start].rstrip())[1]}
+        end = start + 1
+        while end < len(lines):
+            line = lines[end].strip()
+            if not line and len(role) <= len(ROLE_FIELDS):
+                end += 1
+                continue
+            match = FIELD.fullmatch(line)
+            if not match:
                 break
-            continue
-        field_match = FIELD_RE.match(line)
-        if not field_match:
-            break
-        field_name, value = field_match.groups()
-        role[FIELD_KEYS[field_name]] = value.strip()
-        fields_found += 1
-        i += 1
-    if fields_found != 4:
-        raise MigrationError(
-            f"expected 4 fields for {label}, found {fields_found}"
-        )
-    return role, i
+            field = match[1].lower().replace(' ', '_')
+            if field in role:
+                raise ValueError(f'duplicate field {field} in {role["label"]}')
+            role[field] = match[2]
+            end += 1
+        roles.append(role)
+
+    notes = []
+    for line in lines[end:]:
+        stripped = line.strip()
+        if stripped.startswith('**Notes**:'):
+            notes.append(stripped.removeprefix('**Notes**:').strip())
+        elif stripped.startswith(('Reset if ', 'Reset when ', 'This game is continuous')):
+            notes.append(stripped)
+        else:
+            remaining.append(line)
+    prose = ''.join(remaining).strip('\n')
+    return roles, '\n' + prose + '\n' if prose else '', '\n'.join(notes)
 
 
-def migrate_body(body):
-    lines = body.split('\n')
-    role_line_idxs = [i for i, l in enumerate(lines) if ROLE_HEADER_RE.match(l.strip())]
-    if len(role_line_idxs) != 2:
-        raise MigrationError(f"expected 2 role headers, found {len(role_line_idxs)}")
+def convert(text):
+    data, body = split_frontmatter(text)
+    if any(key in data for key in PLAYER_KEYS):
+        errors = game_errors(data, body)
+        if errors:
+            raise ValueError(', '.join(errors))
+        return text
 
-    first_idx, second_idx = role_line_idxs
-    preamble = '\n'.join(lines[:first_idx]).strip()
+    if any(key in data for key in LEGACY_KEYS):
+        if not all(isinstance(data.get(key), dict) for key in LEGACY_KEYS):
+            raise ValueError('expected both top_player and bottom_player mappings')
+        roles = [data.pop(key) for key in LEGACY_KEYS]
+    else:
+        roles, body, notes = markdown_roles(body)
+        if notes:
+            original_notes = data.get('notes', '')
+            if not isinstance(original_notes, str):
+                raise ValueError('notes must be text')
+            data['notes'] = '\n'.join(filter(None, [original_notes, notes]))
 
-    top_role, after_first_idx = parse_role_block(lines, first_idx)
-    if after_first_idx > second_idx:
-        raise MigrationError("first role block overruns second role header")
-    bottom_role, after_second_idx = parse_role_block(lines, second_idx)
+    labels = []
+    for key, role in zip(PLAYER_KEYS, roles):
+        label = role.pop('label', None)
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f'{key} is missing its original label')
+        if set(role) != set(ROLE_FIELDS):
+            raise ValueError(f'{key} must contain ' + ', '.join(ROLE_FIELDS))
+        labels.append(label.lower())
+        data[key] = {field: role[field] for field in ROLE_FIELDS}
 
-    postamble = '\n'.join(lines[after_second_idx:]).strip()
+    if labels[0] == labels[1]:
+        raise ValueError('ambiguous duplicate player labels')
+    names = dict(zip(labels, ('Player A', 'Player B')))
+    reference = re.compile(r'\b(?:the )?(' + '|'.join(map(re.escape, labels)) + r')\b', re.I)
 
-    return top_role, bottom_role, preamble, postamble
+    def rename(value):
+        return reference.sub(lambda match: names[match[1].lower()], value)
 
+    ordered = {key: data[key] for key in KEY_ORDER if key in data}
+    ordered.update(data)  # Retain additional Hugo metadata.
+    errors = game_errors(ordered, body)
+    if errors:
+        raise ValueError(', '.join(errors))
+    for key in PLAYER_KEYS:
+        ordered[key] = {field: rename(value) for field, value in ordered[key].items()}
+    if 'notes' in ordered:
+        ordered['notes'] = rename(ordered['notes'])
 
-def migrate_file(path, dry_run=True):
-    text = path.read_text()
-    frontmatter, body = split_frontmatter(text)
-    top_role, bottom_role, preamble, postamble = migrate_body(body)
-
-    new_frontmatter = dict(frontmatter)
-    new_frontmatter['top_player'] = top_role
-    new_frontmatter['bottom_player'] = bottom_role
-    if postamble:
-        new_frontmatter['notes'] = postamble
-
-    new_body = preamble
-    if new_body:
-        new_body += '\n'
-
-    fm_yaml = yaml.safe_dump(
-        new_frontmatter, sort_keys=False, allow_unicode=True, width=1000
-    )
-    new_text = f"---\n{fm_yaml}---\n\n{new_body}" if new_body else f"---\n{fm_yaml}---\n"
-
-    if dry_run:
-        return new_text
-    path.write_text(new_text)
-    return None
+    header = yaml.safe_dump(ordered, allow_unicode=True, sort_keys=False, width=1000)
+    return f'---\n{header}---\n{body}'
 
 
 def main():
-    args = sys.argv[1:]
-    dry_run = '--dry-run' in args
-    targets = [a for a in args if not a.startswith('--')]
-
-    if targets:
-        files = [Path(t) for t in targets]
-    else:
-        files = sorted(
-            p for p in Path('content/games').rglob('*.md') if p.name != '_index.md'
-        )
-
-    errors = []
-    migrated = 0
-    for f in files:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dry-run', action='store_true', help='preview changed files')
+    parser.add_argument('paths', nargs='*', type=Path)
+    args = parser.parse_args()
+    paths = args.paths or sorted(Path('content/games').rglob('*.md'))
+    changes = {}
+    for path in paths:
+        if path.name == '_index.md':
+            continue
         try:
-            result = migrate_file(f, dry_run=dry_run)
-        except MigrationError as e:
-            errors.append((f, str(e)))
-            continue
-        except Exception as e:
-            errors.append((f, f"unexpected error: {e}"))
-            continue
-        migrated += 1
-        if dry_run:
-            print(f"=== {f} ===")
-            print(result)
-            print()
+            original = path.read_text()
+            migrated = convert(original)
+        except (OSError, ValueError, yaml.YAMLError) as error:
+            parser.exit(1, f'{path}: {error}\n')
+        if migrated != original:
+            changes[path] = migrated
 
-    print(f"\n{'Would migrate' if dry_run else 'Migrated'} {migrated}/{len(files)} files.")
-    if errors:
-        print(f"\n{len(errors)} ERRORS:")
-        for f, msg in errors:
-            print(f"  {f}: {msg}")
-        sys.exit(1)
+    for path, migrated in changes.items():
+        if args.dry_run:
+            print(f'=== {path} ===\n{migrated}')
+        else:
+            path.write_text(migrated)
+    print(f"{'Would migrate' if args.dry_run else 'Migrated'} {len(changes)} game files.")
 
 
 if __name__ == '__main__':

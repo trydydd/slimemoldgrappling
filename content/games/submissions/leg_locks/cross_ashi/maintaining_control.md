@@ -1,19 +1,17 @@
 ---
 archetype: game
+title: Maintaining Control
 tags:
 - BJJ Globetrotters
 - Rob Cole
 - leg locks
-title: Maintaining Control
 weight: 1
-top_player:
-  label: Attacking Player
+player_a:
   position: Seated with your partner in cross ashi (saddle) with an overhook/wrap on your opponent's outside leg.
   objective: Maintain control of your opponent's foot. Recapture your opponent's foot if it is freed.
   constraints: No finishing, submission attempts, and no exposing the heel.
   win_condition: None
-bottom_player:
-  label: Defending Player
+player_b:
   position: Inside your partner's cross ashi (saddle) with your outside leg wrapped in an overhook.
   objective: Hide your heels and free the leg that is captured.
   constraints: None

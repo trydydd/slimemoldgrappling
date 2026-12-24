@@ -1,18 +1,16 @@
 ---
 archetype: game
+title: Single Underhook Control
 tags:
 - half guard
 - Greg Souders
-title: Single Underhook Control
 weight: 2
-top_player:
-  label: Top Player
+player_a:
   position: Top of half guard with one underhook and chest to chest contact on your partner.
-  objective: Hold bottom player down chest to chest with contact. Search for double underhooks.
+  objective: Hold Player B down chest to chest with contact. Search for double underhooks.
   constraints: None
   win_condition: Double underhooks established.
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Bottom of half guard with your opponent having one underhook and chest to chest contact. You have a frame on the head arm.
   objective: Use movement to create space and improve your position.
   constraints: None

@@ -4,14 +4,12 @@ title: Maintain Scarf Hold
 tags:
 - side control
 weight: 0
-top_player:
-  label: Top Player
+player_a:
   position: Lying with your side on your partner's chest and facing their head. Your near arm should be wrapped around their head and grasping your own thigh. Your partner's inside arm should be on your torso and controlled by your free hand.
   objective: Maintain this position for as long as possible
   constraints: None
   win_condition: None
-bottom_player:
-  label: Bottom Player
+player_b:
   position: Underneath your partner with their side on your chest, their near arm wrapped behind your head grasping their own thigh, and your inside arm on their torso.
   objective: Focus on using movement, framing, and connecting your hands to your own body to either free your head or reverse the position.
   constraints: None

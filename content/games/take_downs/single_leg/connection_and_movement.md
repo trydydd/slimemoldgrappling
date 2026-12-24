@@ -1,19 +1,17 @@
 ---
 archetype: game
+title: Connection and Movement
 tags:
 - takedowns
 - single leg takedown
 - Greg Souders
-title: Connection and Movement
 weight: 1
-top_player:
-  label: Attacking Player
+player_a:
   position: One of your partner's legs is held immobilized between your legs using your hands and arms.
   objective: Stay connected to the single leg and single leg situation. Move your partner around. Move the single leg to different parts of your body.
   constraints: No takedowns.
   win_condition: None
-bottom_player:
-  label: Defending Player
+player_b:
   position: Your partner has a single leg grip, and you are balanced on one foot.
   objective: Stay balanced and remove your leg from the situation by any means.
   constraints: None
